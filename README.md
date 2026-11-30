@@ -1,27 +1,24 @@
-# Minimal Mistakes remote theme starter
+# NN0Y hamshack online
 
-Click [**Use this template**](https://github.com/mmistakes/mm-github-pages-starter/generate) button above for the quickest method of getting started with the [Minimal Mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes).
+[NN0Y.com](https://nn0y.com/) is Harris's amateur radio project log, built with Jekyll and Minimal Mistakes.
 
-Contains basic configuration to get you a site with:
+## Write and preview
 
-- Sample posts.
-- Sample top navigation.
-- Sample author sidebar with social links.
-- Sample footer links.
-- Paginated home page.
-- Archive pages for posts grouped by year, category, and tag.
-- Sample about page.
-- Sample 404 page.
-- Site wide search.
+- Write posts in `_posts/` and update the station page in `_pages/shack.md`.
+- Keep original photos and figures under `assets/images/` and use regular Markdown image syntax with descriptive alt text. An existing image can also be used as a post's `header.teaser`. No separate thumbnail or social card is needed.
+- Run `bundle install` and `bundle exec jekyll serve` for a quick preview.
 
-Replace sample content with your own and [configure as necessary](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
+## Check the production build locally
 
----
+With Ruby 3.3 and Python 3.12:
 
-## Troubleshooting
+```bash
+python -m pip install -r script/requirements.txt
+JEKYLL_ENV=production bundle exec jekyll build
+python script/site_images.py _site
+python script/check_site.py _site
+```
 
-If you have a question about using Jekyll, start a discussion on the [Jekyll Forum](https://talk.jekyllrb.com/) or [StackOverflow](https://stackoverflow.com/questions/tagged/jekyll). Other resources:
+The image step adds responsive WebP variants and social previews to the generated site. Original images and their URLs stay available. Run it after a fresh Jekyll build.
 
-- [Ruby 101](https://jekyllrb.com/docs/ruby-101/)
-- [Setting up a Jekyll site with GitHub Pages](https://jekyllrb.com/docs/github-pages/)
-- [Configuring GitHub Metadata](https://github.com/jekyll/github-metadata/blob/master/docs/configuration.md#configuration) to work properly when developing locally and avoid `No GitHub API authentication could be found. Some fields may be missing or have incorrect data.` warnings.
+The pull request workflow runs the same checks without deploying. It checks internal links, anchors, images, legacy post URLs, and metadata without depending on the availability of external sites.
