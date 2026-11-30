@@ -2,11 +2,16 @@
 title: "Projecting"
 date: 2025-03-28
 categories:
-  - blog
+  - Homebrew
+# Keep the published URL independent of category changes.
+permalink: /blog/projecting/
 tags:
-  - ham radio
-  - electronics
-  - projects
+  - "QRP"
+  - "QMX+"
+  - "Radio Kits"
+  - "Dummy Loads"
+header:
+  teaser: /assets/images/projecting/qmx.jpg
 ---
 
 My receiver prototype was not great. But I have been doing other things to lift my spirits.  I'll come back to a receiver design at some point.  But along with getting awards (see [my other post from today]({% post_url 2025-03-28-awards %})), I have been soldering.  Here's a quick rundown:

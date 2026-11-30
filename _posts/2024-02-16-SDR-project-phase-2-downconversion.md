@@ -2,8 +2,18 @@
 layout: single
 title:  "SDR Project Phase 2: Downconversion"
 date:   2024-02-16
-categories: sdr_project_log
+categories:
+  - Homebrew
 author_profile: true
+# Keep the published URL independent of category changes.
+permalink: /sdr_project_log/SDR-project-phase-2-downconversion/
+tags:
+  - "OscarSDR"
+  - "SDR"
+  - "RF Mixers"
+  - "Oscilloscope"
+header:
+  teaser: /assets/images/phase2/scope_w_radio.jpg
 ---
 
 <script type="text/javascript" id="MathJax-script" async

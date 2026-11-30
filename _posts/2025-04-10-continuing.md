@@ -2,13 +2,16 @@
 title: "Continuing"
 date: 2025-04-10
 categories:
-  - blog
+  - Homebrew
+# Keep the published URL independent of category changes.
+permalink: /blog/continuing/
 tags:
-  - ham radio
-  - electronics
-  - projects
-  - CW
-  - Morse code
+  - "CW"
+  - "Morse Code"
+  - "Raspberry Pi Pico"
+  - "Vail"
+header:
+  teaser: /assets/images/continuing/bare.jpg
 ---
 
 One of the things I'm working on learning is Morse code.  Most amateur radio operators call it CW for continuous wave, because when your radio is transmitting it is a single continuous wave of one frequency.  Unlike most of the voice modes which modulate the wave in some way, CW is not modulated except to turn it on or off.  I found a good YouTube channel called [HamRadioDuo](https://www.youtube.com/@HamRadioDuo) which explains how to learn CW, and they list a lot of good resources to learn.  In a recent video they showed a website called [VBand](https://hamradio.solutions/vband/) and another called [Vail](https://vail.woozle.org/#), which are like a radio repeater but on the internet and only for CW.  They also made their own [chatbot](https://cw-bot.hamradioduo.com/) that you can talk to with CW.  The only issue is that doing CW with a keyboard is hard, and you need some sort of adapter to hook up your CW paddle to a computer.  I want to play around with the chatbot in particular, but I need to get an adapter to do it without getting too frustrated.
