@@ -1,5 +1,5 @@
 ---
-layout: posts
+layout: single
 title:  "SDR Project Phase 2: Downconversion"
 date:   2024-02-16
 categories: sdr_project_log
@@ -30,9 +30,9 @@ I picked the Analog Devices AD831 RF mixer to use in OscarSDR because it is affo
 
 We need to test our mixer on known inputs, so we will feed the outputs of the SI5351 into both inputs of the mixer to check for our expected outputs.  Below is an image of the test setup, which consists of my computer writing programs for the Pi Pico, which is used to configure the SI5351 clock generator to produce outputs of 3 and 5 MHz, which are fed into the green AD831 board, and measured with the oscilloscope.  Below that picture are images of the oscilloscope screen once everything was working.
 
-![The test setup](/assets/images/phase2/scope.jpg)
-![The result in the time domain](/assets/images/phase2/results1.bmp)
-![The result in the frequency domain](/assets/images/phase2/results2.bmp)
+![The test setup](https://parsimo2010.github.io/assets/images/phase2/scope.jpg)
+![The result in the time domain](https://parsimo2010.github.io/assets/images/phase2/results1.bmp)
+![The result in the frequency domain](https://parsimo2010.github.io/assets/images/phase2/results2.bmp)
 
 ## What's all that?
 An astute reader would notice that the output on the oscilloscope looks nothing like two sine waves.  There are two reasons- the first is that the 3 MHz and 5 MHz clock signals from the SI5351 are square waves.  The second reason is the intermodulation products mentioned above.  Typically once we get to complicated signals that are not a single frequency, we can better understand them by looking at the signal in the frequency domain instead of the time domain.  My cheap oscilloscope has math functions and includes a Fast Fourier Transform (FFT), which is the purple graph in the images below.  In the frequency domain, you can see the expected sum and difference frequencies of 2 MHz (from 5-3) and 8 MHz (from 5+3), but you also see intermodulation products every 2 MHz.  This is fine, and since we know about this behavior we can make sure we have a plan to address it (in future parts).  However, proving that the mixer works with strong clock signals doesn't mean that it will work for what we want to do, which is receiving RF signals from the open air.  So we want to do one more test before proceeding to the next stages of building OscarSDR.
@@ -40,8 +40,8 @@ An astute reader would notice that the output on the oscilloscope looks nothing 
 ## The actual test begins now
 So now we have a functioning mixer, let's dig a radio out and see if we can do something with real, honest-to-goodness electromagnetic waves through the air instead of signals being conducted by copper.  I have a Baofeng UV-5R just like every other amateur radio operator.  Baofengs are like mopeds- everybody loves them but nobody wants to admit it.  Anyway, the pictures below show the modified test setup.  The Baofeng is set up to transmit at 145.20 MHz on its lowest power setting.  I have a stub antenna attached to the RF input of the mixer, and the SI5351 is set to output a clock signal at 144.2 MHz, which is 1 MHz below the RF.  So when the Baofeng transmits we should expect an IF of 1 MHz from the difference frequency.  We also expect to see the sum frequency of 289.4 MHz appearing as noise (because that is above the 150 MHz bandwidth of my oscilloscope), and a bunch of other intermodulation products.  And that's exactly what we got in the second image below.  Success!
 
-![The test setup with a radio](/assets/images/phase2/scope_w_radio.jpg)
-![The super gnarly result](/assets/images/phase2/results3.bmp)
+![The test setup with a radio](https://parsimo2010.github.io/assets/images/phase2/scope_w_radio.jpg)
+![The super gnarly result](https://parsimo2010.github.io/assets/images/phase2/results3.bmp)
 
 ## Steps for higher performance
 A more expensive and higher performing radio would put a clock signal through a low pass filter before feeding into the mixer, as well as putting the input from the antenna through a band pass filter.  These actions would cut down on the undesired products coming out of the mixer and deliver a higher signal-to-noise ratio to later stages in the receiver.  I want to keep OscarSDR cheap and simple, so I will skip the filtering until it becomes necessary (such as for the transmit stage).  I reserve the right to change my mind and add filtering later, but for now, I am going to accept the lower performance.
