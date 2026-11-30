@@ -1,0 +1,23 @@
+<header class="nn-masthead">
+  <div class="nn-masthead__inner" id="site-nav">
+    <a class="nn-brand" href="{{ '/' | relative_url }}" aria-label="NN0Y home">
+      <img src="{{ '/assets/brand/nn0y.svg' | relative_url }}" alt="NN0Y" width="138" height="34">
+      <span aria-hidden="true">Hamshack online</span>
+    </a>
+    <nav class="nn-nav nn-nav--wide" aria-label="Primary">
+      <ul>{% include nn0y-nav-links.html %}</ul>
+    </nav>
+    <details class="nn-menu">
+      <summary class="nn-control">Menu</summary>
+      <nav class="nn-nav nn-nav--compact" aria-label="Primary">
+        <ul>{% include nn0y-nav-links.html %}</ul>
+      </nav>
+    </details>
+    {% if site.search %}
+      <button class="nn-control nn-search-toggle" type="button" aria-expanded="false" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="visually-hidden">Search</span>
+      </button>
+    {% endif %}
+  </div>
+</header>

@@ -1,8 +1,11 @@
-{% if page.toc %}
-<style>
-  /* Skip the empty theme sidebar when a post has no Markdown headings. */
-  .sidebar__right:has(> .toc):not(:has(> .toc .toc__menu a)) {
-    display: none;
-  }
-</style>
+<link rel="icon" href="{{ '/assets/brand/favicon.svg' | relative_url }}" type="image/svg+xml">
+<meta name="theme-color" content="#f8faf2">
+<link rel="stylesheet" href="{{ '/assets/css/nn0y.css' | relative_url }}">
+{%- assign social_image = page.header.og_image | default: page.header.overlay_image | default: page.header.image | default: page.header.teaser | default: site.og_image -%}
+{% unless site.twitter.username %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ social_image | absolute_url | escape }}">
+{% endunless %}
+{% if page.sitemap == false and page.url == '/404.html' %}
+  <meta name="robots" content="noindex">
 {% endif %}

@@ -1,0 +1,7 @@
+{% for link in site.data.navigation.main -%}
+  {%- assign current = false -%}
+  {%- if page.url == link.url -%}
+    {%- assign current = true -%}
+  {%- endif -%}
+  <li><a href="{{ link.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+{%- endfor %}

@@ -14,12 +14,22 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 title: NN0Y hamshack online
+url: https://nn0y.com
+baseurl: ""
+locale: en-US
+title_separator: "·"
 email: harris@nn0y.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Harris NN0Y's page dedicated to ham radio projects.
+  Ham radio projects and bench notes by Harris, NN0Y, covering HF, digital modes, kit builds, and experiments.
+og_image: /assets/images/projecting/qmx.jpg
 github_username: parsimo2010
-minimal_mistakes_skin: "air"
+minimal_mistakes_skin: "default"
 search: true
+after_footer_scripts:
+  - /assets/js/nn0y.js
+
+exclude:
+  - script/
 
 # Build settings
 markdown: kramdown

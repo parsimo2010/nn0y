@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>NN0Y slashed zero</title>
+  <rect width="48" height="48" rx="11" fill="#d3eddf"/>
+  <g stroke="#153934" stroke-width="3.75" stroke-linecap="round">
+    <rect x="12.5" y="9.5" width="23" height="29" rx="10"/>
+    <path d="m12.5 36 23-24" stroke="#00756c"/>
+  </g>
+</svg>
