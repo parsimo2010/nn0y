@@ -1,9 +1,11 @@
 main:
-  - title: "Posts"
+  - title: "Blog"
     url: /posts/
-  - title: "Categories"
-    url: /categories/
-  - title: "Tags"
-    url: /tags/
+  - title: "Projects"
+    url: /projects/
+  - title: "My Shack"
+    url: /shack/
+  - title: "Tools & Resources"
+    url: /tools/
   - title: "About"
     url: /about/

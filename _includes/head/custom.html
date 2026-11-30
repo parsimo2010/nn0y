@@ -1,0 +1,8 @@
+{% if page.toc %}
+<style>
+  /* Skip the empty theme sidebar when a post has no Markdown headings. */
+  .sidebar__right:has(> .toc):not(:has(> .toc .toc__menu a)) {
+    display: none;
+  }
+</style>
+{% endif %}

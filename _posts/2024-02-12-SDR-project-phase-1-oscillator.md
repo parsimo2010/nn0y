@@ -2,8 +2,18 @@
 layout: single
 title:  "SDR Project Phase 1: Oscillator"
 date:   2024-02-12
-categories: sdr_project_log
+categories:
+  - Homebrew
 author_profile: true
+# Keep the published URL independent of category changes.
+permalink: /sdr_project_log/SDR-project-phase-1-oscillator/
+tags:
+  - "OscarSDR"
+  - "SDR"
+  - "Si5351"
+  - "Oscillators"
+header:
+  teaser: /assets/images/phase1/GoodBoard.png
 ---
 
 ## An aside

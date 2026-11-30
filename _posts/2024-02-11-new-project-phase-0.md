@@ -2,8 +2,18 @@
 layout: single
 title:  "New Project: An SDR- Phase 0"
 date:   2024-02-11
-categories: sdr_project_log
+categories:
+  - Homebrew
 author_profile: true
+# Keep the published URL independent of category changes.
+permalink: /sdr_project_log/new-project-phase-0/
+tags:
+  - "OscarSDR"
+  - "SDR"
+  - "RF Design"
+  - "Raspberry Pi Pico"
+header:
+  teaser: /assets/images/phase0/Draft-Schematic.jpg
 ---
 
 Note: Sorry for some of the jargon in this post.  I will try to do better in future parts to define important terms and spell out acronyms the first time they are used.  If I get time I will try to go back in and be more descriptive in this post.

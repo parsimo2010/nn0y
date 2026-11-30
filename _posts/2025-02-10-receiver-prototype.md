@@ -2,11 +2,16 @@
 title: "Receiver Prototype"
 date: 2025-02-10
 categories:
-  - blog
+  - Homebrew
+# Keep the published URL independent of category changes.
+permalink: /blog/receiver-prototype/
 tags:
-  - ham radio
-  - electronics
-  - projects
+  - "SDR"
+  - "Tayloe Detector"
+  - "PCB Fabrication"
+  - "GNU Radio"
+header:
+  teaser: /assets/images/rxv0/image0.jpeg
 ---
 
 This project is a pretty big deal for me.  Over Christmas I bought a Carvera desktop CNC mill and have been wanting to make some projects with it.  A key feature of the Carvera is the ability to make printed circuit boards (PCBs) with a fine engraving bit.  It also has a laser etcher, automatic tool changing, dust collection, is really quiet, and is definitely worth the price.  But enough about the CNC machine.  Another thing I've wanted to do is to design a radio using commonly available parts (read: available with Amazon Prime shipping).  There's a common type of radio design called the Tayloe Detector (named after the designer, Dan Tayloe) and it is often used for software defined radio due to the way it can be used with a computer sound card.  I am also a amateur radio operator (eventually I'm going to stop reminding you of that) fact.  
