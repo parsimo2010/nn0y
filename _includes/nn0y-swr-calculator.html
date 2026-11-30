@@ -1,0 +1,42 @@
+<div class="nn-bench-panel nn-swr">
+  <p>Enter a measured standing-wave ratio, or enter forward and reflected RF power in watts measured at the same point.</p>
+  <form id="swr-form" hidden>
+    <label for="swr-mode">Calculate from</label>
+    <select id="swr-mode">
+      <option value="swr">Measured SWR</option>
+      <option value="power">Forward and reflected power</option>
+    </select>
+
+    <div id="swr-ratio-fields">
+      <label for="swr-ratio">SWR (enter 2 for 2:1)</label>
+      <input id="swr-ratio" type="number" min="1" step="any" inputmode="decimal" value="2" required>
+    </div>
+    <fieldset id="swr-power-fields" hidden disabled>
+      <legend class="sr-only">RF power readings</legend>
+      <div>
+        <label for="swr-forward">Forward power (W)</label>
+        <input id="swr-forward" type="number" min="0" step="any" inputmode="decimal" value="100" required>
+      </div>
+      <div>
+        <label for="swr-reflected">Reflected power (W)</label>
+        <input id="swr-reflected" type="number" min="0" step="any" inputmode="decimal" value="25" required>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="nn-button">Calculate</button>
+    <output id="swr-result" for="swr-ratio swr-forward swr-reflected"></output>
+  </form>
+  <noscript><p>Enable JavaScript to use the calculator. The examples and formulas below work without it.</p></noscript>
+  <p class="nn-swr__note">This assumes a passive load. Mismatch loss is shown in decibels (dB) and describes reflection at the measurement point. It does not include feed-line loss or tell you how efficiently an antenna radiates.</p>
+  <details>
+    <summary>Examples and formulas</summary>
+    <ul>
+      <li><strong>1:1 SWR</strong> means 0% reflected and 0 dB mismatch loss.</li>
+      <li><strong>2:1 SWR</strong> means 11.11% reflected and 0.51 dB mismatch loss.</li>
+      <li><strong>100 W forward and 25 W reflected</strong> means 3:1 SWR and 1.25 dB mismatch loss.</li>
+    </ul>
+    <p>The reflection coefficient magnitude |Γ| is (SWR − 1) / (SWR + 1), or the square root of reflected power divided by forward power. SWR is (1 + |Γ|) / (1 − |Γ|). Reflected power is 100 × |Γ|² percent of forward power, and mismatch loss is −10 log<sub>10</sub>(1 − |Γ|²) dB.</p>
+    <p><a href="https://www.keysight.com/us/en/assets/7018-01152/application-notes/5988-9215.pdf#page=16">Keysight’s RF power measurement reference (PDF)</a></p>
+  </details>
+</div>
+<script type="module" src="{{ '/assets/js/swr.js' | relative_url }}"></script>

@@ -295,3 +295,77 @@ a:hover { color: var(--nn-deep); }
   color: var(--nn-white);
   font: 700 0.65rem/1.5 system-ui, sans-serif;
 }
+
+.nn-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 1rem;
+}
+.nn-bench-panel {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--nn-line);
+  border-radius: 0.42rem;
+  background: var(--nn-white);
+}
+.nn-bench-panel h3 {
+  margin: 0.4rem 0 0.65rem;
+  color: var(--nn-deep);
+}
+.nn-bench-panel :is(p, ul, ol, details):last-child { margin-block-end: 0; }
+.page__content .nn-status {
+  display: inline-block;
+  margin: 0;
+  padding: 0.22rem 0.45rem;
+  border-radius: 0.22rem;
+  background: var(--nn-yellow);
+  color: var(--nn-deep);
+  font: 700 0.62rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nn-post-series { margin-block-end: 1.4rem; }
+.nn-post-series .nn-eyebrow { margin-block-end: 0.4rem; }
+.nn-series-links { padding: 0; list-style: none; }
+.nn-series-links li { margin-block-end: 0.35em; }
+.nn-series-links li:last-child { margin-block-end: 0; }
+.nn-series-links a, .nn-post-series .nn-eyebrow a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.nn-series-links [aria-current] { font-weight: 700; }
+.nn-series-current { color: var(--nn-muted); font-weight: 400; }
+
+.nn-swr form {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  background: transparent;
+}
+.nn-swr label { display: block; margin: 0; color: var(--nn-deep); font-weight: 650; }
+.nn-swr :is(input, select) {
+  width: 100%;
+  max-width: 18rem;
+  min-height: 44px;
+  border: 1px solid var(--nn-line);
+  border-radius: 0.25rem;
+  background: var(--nn-white);
+  color: var(--nn-ink);
+  font-size: max(16px, 0.85em);
+}
+.nn-swr fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.nn-swr fieldset:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0 0.75rem;
+  max-width: 24rem;
+}
+.nn-swr output:not(:empty) {
+  display: block;
+  margin-block-start: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.25rem;
+  background: var(--nn-mint);
+  font-weight: 650;
+}
+.nn-swr__note { color: var(--nn-muted); }
+.nn-swr summary { width: fit-content; padding-block: 0.35rem; cursor: pointer; }
