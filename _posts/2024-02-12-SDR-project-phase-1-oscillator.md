@@ -1,5 +1,5 @@
 ---
-layout: posts
+layout: single
 title:  "SDR Project Phase 1: Oscillator"
 date:   2024-02-12
 categories: sdr_project_log

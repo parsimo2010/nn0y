@@ -1,5 +1,5 @@
 ---
-layout: posts
+layout: single
 title:  "New Project: An SDR- Phase 0"
 date:   2024-02-11
 categories: sdr_project_log

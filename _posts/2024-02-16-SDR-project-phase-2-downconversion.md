@@ -1,5 +1,5 @@
 ---
-layout: posts
+layout: single
 title:  "SDR Project Phase 2: Downconversion"
 date:   2024-02-16
 categories: sdr_project_log
