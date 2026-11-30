@@ -1,0 +1,12 @@
+{%- assign entries = site.posts | where: "project_series", include.series | sort: "project_order" -%}
+<ol class="nn-series-links" role="list">
+  {% for entry in entries -%}
+    <li>
+      {% if entry.url == page.url -%}
+        <span aria-current="step">{{ entry.project_label | escape }} <span class="nn-series-current">· You are here</span></span>
+      {% else -%}
+        <a href="{{ entry.url | relative_url }}">{{ entry.project_label | escape }}</a>
+      {% endif -%}
+    </li>
+  {% endfor -%}
+</ol>

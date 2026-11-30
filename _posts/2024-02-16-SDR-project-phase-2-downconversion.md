@@ -14,6 +14,9 @@ tags:
   - "Oscilloscope"
 header:
   teaser: /assets/images/phase2/scope_w_radio.jpg
+project_series: OscarSDR
+project_order: 2
+project_label: "Phase 2 · Downconversion"
 ---
 
 <script type="text/javascript" id="MathJax-script" async

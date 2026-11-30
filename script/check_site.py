@@ -8,6 +8,11 @@ from xml.etree import ElementTree as ET
 from lxml import html
 
 ORIGIN = "https://nn0y.com"
+OSCAR_SDR_LOGS = (
+    "/sdr_project_log/new-project-phase-0/",
+    "/sdr_project_log/SDR-project-phase-1-oscillator/",
+    "/sdr_project_log/SDR-project-phase-2-downconversion/",
+)
 LEGACY_POSTS = (
     "/blog/awards/",
     "/blog/continuing/",
@@ -15,11 +20,10 @@ LEGACY_POSTS = (
     "/blog/projecting/",
     "/blog/receiver-prototype/",
     "/blog/toroids/",
-    "/sdr_project_log/SDR-project-phase-1-oscillator/",
-    "/sdr_project_log/SDR-project-phase-2-downconversion/",
-    "/sdr_project_log/new-project-phase-0/",
+    *OSCAR_SDR_LOGS,
 )
 NAVIGATION = ("/posts/", "/projects/", "/shack/", "/tools/", "/about/")
+PROJECT_IDS = ("oscarsdr", "receiver-prototype", "morsedecode", "ht-digimodes", "xteink-ft8")
 
 
 def check(root, baseurl):
@@ -86,6 +90,30 @@ def check(root, baseurl):
         require(len(home.xpath('//div[@class="widget-container"]/div')) == 3, "Homepage station widgets missing")
     require("404.html" in pages and pages["404.html"].xpath('//meta[@name="robots"]/@content') == ["noindex"],
             "404 page should be noindex")
+
+    projects = pages.get("projects/index.html")
+    series = '//ol[@class="nn-series-links"]'
+    expected_logs = [baseurl + path for path in OSCAR_SDR_LOGS]
+    if projects is not None:
+        require(projects.xpath(f"{series}/li/a/@href") == expected_logs,
+                "Projects: OscarSDR phases should appear in reading order")
+        for project_id in PROJECT_IDS:
+            require(projects.xpath(f'//section[@aria-labelledby="{project_id}"]/p[@class="nn-status"]/text()')
+                    == ["In progress"], f"Projects: missing in-progress status for {project_id}")
+    for phase, path in enumerate(OSCAR_SDR_LOGS):
+        post = pages.get(f"{path.lstrip('/')}index.html")
+        if post is None:
+            continue
+        expected_links = [url for i, url in enumerate(expected_logs) if i != phase]
+        require(post.xpath(f"{series}/li/a/@href") == expected_links
+                and post.xpath(f'{series}/li[{phase + 1}]/span/@aria-current') == ["step"],
+                f"{path}: incorrect series links or current phase")
+
+    tools = pages.get("tools/index.html")
+    if tools is not None:
+        require(f"{baseurl}/assets/js/swr.js" in tools.xpath('//script[@type="module"]/@src')
+                and len(tools.xpath('//form[@id="swr-form"]//output[@id="swr-result"]')) == 1,
+                "Tools: missing calculator script or output")
 
     for filename, field in (("feed.xml", "{http://www.w3.org/2005/Atom}id"), ("sitemap.xml", "{http://www.sitemaps.org/schemas/sitemap/0.9}loc")):
         if filename not in path_for:

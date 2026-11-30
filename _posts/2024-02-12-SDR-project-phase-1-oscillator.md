@@ -14,6 +14,9 @@ tags:
   - "Oscillators"
 header:
   teaser: /assets/images/phase1/GoodBoard.png
+project_series: OscarSDR
+project_order: 1
+project_label: "Phase 1 · Local oscillator"
 ---
 
 ## An aside

@@ -49,6 +49,13 @@ layout: default
             </nav>
           </div>
         {% endif %}
+        {% if page.project_series %}
+          {% assign project_url = page.project_series | slugify | prepend: '/projects/#' %}
+          <nav class="nn-bench-panel nn-post-series" aria-label="{{ page.project_series | escape }} build logs">
+            <p class="nn-eyebrow"><a href="{{ project_url | relative_url }}">{{ page.project_series | escape }} build logs</a></p>
+            {% include nn0y-series-links.html series=page.project_series %}
+          </nav>
+        {% endif %}
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>

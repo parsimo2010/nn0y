@@ -14,6 +14,9 @@ tags:
   - "Raspberry Pi Pico"
 header:
   teaser: /assets/images/phase0/Draft-Schematic.jpg
+project_series: OscarSDR
+project_order: 0
+project_label: "Phase 0 · Concept and draft design"
 ---
 
 Note: Sorry for some of the jargon in this post.  I will try to do better in future parts to define important terms and spell out acronyms the first time they are used.  If I get time I will try to go back in and be more descriptive in this post.
